@@ -1,5 +1,5 @@
 // Handebol de Poderes: guarda o jogo no aparelho para abrir sem internet (modo solo).
-const CACHE = 'hpa-v2';
+const CACHE = 'hpa-' + '1795836975745';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icone-192.png', './icone-512.png', './referencia/escudos-clubes.js',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
