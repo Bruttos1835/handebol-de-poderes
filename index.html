@@ -6928,6 +6928,11 @@ const NET = {
 };
 G.net = null; // null (solo) | 'host' | 'client'
 const NET_PREFIX = 'hpa-online-v1-';
+// Conexão direta falha entre rede de celular (4G/5G) e Wi-Fi. Por isso o TURN retransmite o tráfego quando a conexão direta não passa.
+const NET_RTC = { iceServers: [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' },
+] };
 const NET_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const NET_MAX_GUESTS = 7;
 const r3 = v => Math.round(v * 1000) / 1000;
@@ -7382,7 +7387,7 @@ function netCreate() {
   if (!netNeedLib() || NET.peer) return;
   const code = netCode();
   netStatus('Criando sala...');
-  const peer = new Peer(NET_PREFIX + code);
+  const peer = new Peer(NET_PREFIX + code, { config: NET_RTC });
   NET.peer = peer;
   peer.on('open', () => { NET.code = code; netStatus('Sala criada. Passe o código ou o convite para seus amigos.'); netRenderRoom(); });
   peer.on('error', e => {
@@ -7425,7 +7430,7 @@ function netJoin(codeIn) {
   const code = String(codeIn || '').trim().toUpperCase();
   if (code.length < 4) { netStatus('Digite o código da sala.', true); return; }
   netStatus('Conectando na sala ' + code + '...');
-  const peer = new Peer();
+  const peer = new Peer(undefined, { config: NET_RTC });
   NET.peer = peer;
   peer.on('error', e => {
     const t = e && e.type === 'peer-unavailable' ? 'Sala não encontrada. Confira o código.' : 'Erro de conexão: ' + (e && e.type ? e.type : e);
