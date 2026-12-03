@@ -543,6 +543,12 @@ body.touch #emoBar{top:calc(96px + env(safe-area-inset-top,0px))}
   body.touch #tGk{margin-left:-34px!important}
   body.touch #emoBar{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));right:auto;left:50%;transform:translateX(-50%) translateY(-70px)}
 }
+/* Celular deitado com pouca altura (barra do navegador aparecendo): botões do topo sobem para não encostar no botão de poder */
+@media (orientation:landscape) and (max-height:430px){
+  body.touch #topbtns{top:calc(8px + env(safe-area-inset-top,0px))}
+  body.touch #topbtns .ib{padding:4px 8px}
+  body.touch #feed{max-width:44vw}
+}
 </style>
 
 <div id="app"></div>
