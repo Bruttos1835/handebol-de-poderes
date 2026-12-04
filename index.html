@@ -1083,7 +1083,7 @@ HEROES.forEach(h => { const i = HERO_INFO[h.id] || { team: 'drf', pos: ['C', 'LE
   h.entry = 'Pose de apresentação'; h.awaken = 'Despertar com aura ' + h.el.toLowerCase(); });
 const rarOf = h => RARITY.find(r => r.id === h.rar) || RARITY[0];
 // Modo ADM (testes): todos os heróis ficam disponíveis; a coleção real (PF.heroes) não muda
-const ADM_CODE = 'ADM-HP';
+const ADM_CODE = 'Berzerk@2030';
 const myHeroes = () => PF.admin ? HEROES.map(h => h.id) : PF.heroes;
 const owns = id => !!PF.admin || PF.heroes.includes(id);
 const SPIN_COST = 100, SPIN10_COST = 900, PITY_EPIC = 10, PITY_LEG = 40;
